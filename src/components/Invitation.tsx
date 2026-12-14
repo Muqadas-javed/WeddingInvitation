@@ -10,7 +10,7 @@ import { MusicToggle } from "./MusicToggle";
 import { Reveal } from "./Reveal";
 import { ScratchReveal } from "./ScratchReveal";
 import { useAutoScroll } from "@/lib/useAutoScroll";
-import { createFilePlayer, createMusicBox, type Player } from "@/lib/musicBox";
+import { createFilePlayer, type Player } from "@/lib/audioPlayer";
 import { calendarUrl, mapsDirectionsUrl, mapsEmbedUrl, music, wedding } from "@/lib/wedding";
 
 type Stage = "closed" | "opening" | "revealing" | "open";
@@ -30,7 +30,6 @@ export function Invitation() {
   const [stage, setStage] = useState<Stage>("closed");
   const [playing, setPlaying] = useState(false);
   const playerRef = useRef<Player | null>(null);
-  const hasFileRef = useRef(false);
   const heroRef = useRef<HTMLElement>(null);
   const shown = stage === "revealing" || stage === "open";
 
@@ -66,15 +65,6 @@ export function Invitation() {
   // Stop the music if the page goes away
   useEffect(() => () => playerRef.current?.dispose(), []);
 
-  // Use /music.mp3 if it exists; otherwise the built-in music box plays
-  useEffect(() => {
-    fetch(music.src, { method: "HEAD" })
-      .then((r) => {
-        hasFileRef.current = r.ok && (r.headers.get("content-type") ?? "").startsWith("audio");
-      })
-      .catch(() => {});
-  }, []);
-
   const startPlayer = (p: Player) => {
     playerRef.current = p;
     p.play().then(
@@ -84,21 +74,9 @@ export function Invitation() {
   };
 
   const startMusic = () => {
-    if (hasFileRef.current) {
-      // If the file fails to load, fall back to the music box
-      startPlayer(
-        createFilePlayer(
-          music.src,
-          () => {
-            playerRef.current?.dispose();
-            startPlayer(createMusicBox());
-          },
-          { start: music.start, end: music.end },
-        ),
-      );
-    } else {
-      startPlayer(createMusicBox());
-    }
+    startPlayer(
+      createFilePlayer(music.src, () => setPlaying(false), { start: music.start, end: music.end }),
+    );
   };
 
   const toggleMusic = () => {
