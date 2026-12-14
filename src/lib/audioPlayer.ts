@@ -37,22 +37,40 @@ export function createFilePlayer(
   };
   if (start > 0) a.addEventListener("loadedmetadata", seekStart, { once: true });
 
-  // Loop the chosen section (or the whole file)
-  a.addEventListener("timeupdate", () => {
-    if (end !== null && a.currentTime >= end) a.currentTime = start;
-  });
-  a.addEventListener("ended", () => {
+  let active = false; // true while the visitor wants music on
+  let fadingOut = false;
+
+  const restart = () => {
+    fadingOut = false;
     a.currentTime = start;
-    void a.play();
+    if (active) {
+      void a.play();
+      fadeTo(target, 1200);
+    }
+  };
+
+  // Loop the chosen section (or the whole file), fading out just before the end
+  a.addEventListener("timeupdate", () => {
+    const stop = end ?? a.duration;
+    if (!active || !Number.isFinite(stop)) return;
+    const left = stop - a.currentTime;
+    if (left <= 1.4 && !fadingOut) {
+      fadingOut = true;
+      fadeTo(0, Math.max(left, 0.2) * 1000);
+    }
+    if (end !== null && a.currentTime >= end) restart();
   });
+  a.addEventListener("ended", restart);
   a.addEventListener("error", onError);
 
   return {
     async play() {
+      active = true;
       await a.play();
       fadeTo(target, 1500);
     },
     pause() {
+      active = false;
       fadeTo(0, 400, () => a.pause());
     },
     dispose() {

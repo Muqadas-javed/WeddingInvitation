@@ -17,11 +17,11 @@ export const wedding = {
 };
 
 // Background music: the song file in /public/data.
-// To play only one part of the song, set start/end in seconds, e.g. start: 42, end: 78.
-// That part then loops. Leave end as null to play to the end of the song.
+// bismillah.mp3 is already trimmed to 0:25–1:25 of the original song, so it plays from the start and loops.
+// (To play only part of a file instead, set start/end in seconds, e.g. start: 42, end: 78.)
 export const music = {
   src: "/data/bismillah.mp3",
-  start: 30, // begin at 0:30
+  start: 0,
   end: null as number | null,
 };
 
