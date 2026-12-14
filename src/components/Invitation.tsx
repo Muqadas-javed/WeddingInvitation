@@ -3,10 +3,13 @@
 import { Fragment, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { BottomGarland, CornerSprig, MiniSprig } from "./Botanicals";
 import { Countdown } from "./Countdown";
+import { ForestBackdrop } from "./ForestBackdrop";
 import { SplitText } from "./Fx";
 import { FallingPetals, PetalBurst } from "./Petals";
 import { MusicToggle } from "./MusicToggle";
 import { Reveal } from "./Reveal";
+import { ScratchReveal } from "./ScratchReveal";
+import { useAutoScroll } from "@/lib/useAutoScroll";
 import { createFilePlayer, createMusicBox, type Player } from "@/lib/musicBox";
 import { calendarUrl, mapsDirectionsUrl, mapsEmbedUrl, music, wedding } from "@/lib/wedding";
 
@@ -30,6 +33,9 @@ export function Invitation() {
   const hasFileRef = useRef(false);
   const heroRef = useRef<HTMLElement>(null);
   const shown = stage === "revealing" || stage === "open";
+
+  // Glide down the page if the guest hasn't scrolled for 5 seconds
+  useAutoScroll(stage === "open");
 
   // Lock scroll until the invitation is revealed
   useEffect(() => {
@@ -240,10 +246,17 @@ export function Invitation() {
 
         {/* Countdown */}
         <section id="countdown" className="section">
-          <Heading eyebrow="Counting down to forever" title="Save the Date" />
-          <Reveal delay={150} className="mt-9">
-            <Countdown dateISO={wedding.dateISO} />
-          </Reveal>
+          <div className="forest">
+            <ForestBackdrop />
+            <div className="forest-content">
+              <Heading eyebrow="Counting down to forever" title="Save the Date" />
+              <Reveal delay={150} className="mt-9">
+                <ScratchReveal>
+                  <Countdown dateISO={wedding.dateISO} />
+                </ScratchReveal>
+              </Reveal>
+            </div>
+          </div>
         </section>
 
         {/* Details */}

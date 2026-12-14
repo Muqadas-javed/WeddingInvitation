@@ -16,12 +16,12 @@ export const wedding = {
   mapsQuery: "Riva Marquee by Al Hameed, Wallayat Complex, Phase 7, Islamabad",
 };
 
-// Background music. Put your song at /public/music.mp3 (if it's missing, a built-in music box plays).
+// Background music: a file in /public (if it can't be loaded, a built-in music box plays).
 // To play only one part of the song, set start/end in seconds, e.g. start: 42, end: 78.
 // That part then loops. Leave end as null to play to the end of the song.
 export const music = {
-  src: "/music.mp3",
-  start: 0,
+  src: encodeURI("/data/Bismillah  Kailsh Kher  Tere Naam Se Shuru Hua  Best Ever Song.mp3"),
+  start: 30, // begin at 0:30
   end: null as number | null,
 };
 

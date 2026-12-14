@@ -1289,3 +1289,263 @@ body {
 .burst svg {
   filter: drop-shadow(0 1px 1.5px rgb(94 82 66 / 0.25));
 }
+
+/* ───────────── Forest panel (countdown) ───────────── */
+
+.forest {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  margin: 0 -0.25rem;
+  padding: 3.5rem 1.1rem 3rem;
+  border-radius: 18px;
+  background: linear-gradient(170deg, #55634a 0%, #44513b 45%, #36412f 100%);
+  box-shadow: 0 24px 50px -28px rgb(47 58 42 / 0.7);
+}
+
+/* grain over the photo-like backdrop */
+.forest::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-image: var(--grain);
+  background-size: 180px 180px;
+  opacity: 0.6;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+
+.forest-backdrop {
+  position: absolute;
+  inset: -6%;
+  z-index: 0;
+}
+
+.forest-backdrop svg {
+  width: 100%;
+  height: 100%;
+}
+
+.forest-branch {
+  transform-box: fill-box;
+  animation: leafSway 9s ease-in-out infinite alternate;
+}
+
+.fb-0 {
+  transform-origin: left center;
+}
+
+.fb-1 {
+  transform-origin: right center;
+  animation-duration: 11s;
+  animation-delay: -3s;
+}
+
+.fb-2 {
+  transform-origin: center;
+  animation-duration: 13s;
+  animation-delay: -6s;
+}
+
+.forest-mist {
+  animation: mist 14s ease-in-out infinite alternate;
+}
+
+.forest-content {
+  position: relative;
+  z-index: 2;
+}
+
+/* light-on-dark type inside the panel */
+.forest .label,
+.forest .count-label {
+  color: #e9e4d6;
+}
+
+.forest .section-title {
+  color: #f8f2ea;
+}
+
+.forest .rule {
+  background: linear-gradient(90deg, transparent, #e9e4d6 20%, #e9e4d6 80%, transparent);
+  opacity: 0.6;
+}
+
+.forest .bot-stem,
+.forest .bot-twig,
+.forest .bot-leaf,
+.forest .bot-petal {
+  stroke: #e9e4d6;
+}
+
+.forest .bot-leaf,
+.forest .bot-petal {
+  fill: rgb(233 228 214 / 0.25);
+}
+
+.forest .bot-bud {
+  fill: #f8f2ea;
+  stroke: #e9e4d6;
+}
+
+.forest .bot-heart {
+  fill: #e9e4d6;
+}
+
+.forest .count-card {
+  background: rgb(248 242 234 / 0.1);
+  border-color: rgb(248 242 234 / 0.28);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.forest .count-card:hover {
+  box-shadow: 0 12px 28px -18px rgb(0 0 0 / 0.5);
+}
+
+.forest .odometer,
+.forest .countdown-done {
+  color: #fbf7f0;
+}
+
+@keyframes leafSway {
+  from {
+    transform: rotate(-1.5deg) translateY(0);
+  }
+  to {
+    transform: rotate(1.5deg) translateY(4px);
+  }
+}
+
+@keyframes mist {
+  from {
+    transform: translateX(-30px);
+    opacity: 0.7;
+  }
+  to {
+    transform: translateX(30px);
+    opacity: 1;
+  }
+}
+
+/* ───────────── Scratch-to-reveal countdown ───────────── */
+
+.scratch {
+  position: relative;
+  border-radius: 16px;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.scratch-cover {
+  position: absolute;
+  inset: -6px;
+  width: calc(100% + 12px);
+  height: calc(100% + 12px);
+  border-radius: 16px;
+  cursor: grab;
+  touch-action: none;
+  box-shadow: 0 10px 30px -14px rgb(0 0 0 / 0.45);
+  transition: opacity 0.8s var(--ease);
+}
+
+.scratch-cover:active {
+  cursor: grabbing;
+}
+
+.scratch.is-done .scratch-cover {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* the countdown underneath pops softly once revealed */
+.scratch.is-done .count-card {
+  animation: popIn 0.8s var(--ease-out) both;
+}
+
+.scratch.is-done .count-card:nth-child(3) { animation-delay: 0.08s; }
+.scratch.is-done .count-card:nth-child(4) { animation-delay: 0.16s; }
+.scratch.is-done .count-card:nth-child(5) { animation-delay: 0.24s; }
+
+/* a light sweep across the foil, inviting a scratch */
+.scratch-sheen {
+  position: absolute;
+  inset: -6px;
+  border-radius: 16px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.scratch-sheen::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 40%;
+  background: linear-gradient(105deg, transparent, rgb(255 255 255 / 0.75), transparent);
+  animation: sheen 3.2s var(--ease) 1s infinite;
+}
+
+/* a finger that "scratches" back and forth */
+.scratch-hint {
+  position: absolute;
+  right: 22px;
+  bottom: 6px;
+  color: var(--sage-deep);
+  pointer-events: none;
+  animation: hintScratch 2.4s ease-in-out infinite;
+}
+
+.scratch.is-started .scratch-sheen,
+.scratch.is-started .scratch-hint {
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.scratch .burst {
+  top: 50%;
+}
+
+.scratch.is-done .burst span {
+  animation: burst 1.6s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+
+@keyframes sheen {
+  from {
+    left: -45%;
+  }
+  60%,
+  to {
+    left: 110%;
+  }
+}
+
+@keyframes hintScratch {
+  0%,
+  100% {
+    transform: translateX(-14px) rotate(-8deg);
+  }
+  50% {
+    transform: translateX(4px) rotate(6deg);
+  }
+}
+
+@keyframes popIn {
+  from {
+    transform: scale(0.92);
+    opacity: 0.4;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scratch-sheen,
+  .scratch-hint {
+    display: none;
+  }
+}

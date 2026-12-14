@@ -58,49 +58,46 @@ function Stem({ d }: { d: string }) {
 /** Corner spray, growing from the top-left of its box. Mirror it with the `flip` prop. */
 export function CornerSprig({ flip = false, className = "" }: { flip?: boolean; className?: string }) {
   return (
-    <svg
-      viewBox="0 0 170 230"
-      className={`botanical ${className}`}
-      style={flip ? { transform: "scaleX(-1)" } : undefined}
-      aria-hidden
-    >
-      {/* main stem falling down the side */}
-      <Stem d="M2 2 C30 40 52 82 70 152" />
-      <Stem d="M18 26 C34 24 46 18 58 10" />
-      <Stem d="M30 52 C48 50 66 46 84 34" />
-      <Stem d="M44 84 C62 86 82 82 100 70" />
-      <Stem d="M57 114 C70 120 86 122 98 118" />
-      <Stem d="M24 40 C22 56 16 70 8 84" />
-      <Stem d="M50 98 C44 112 38 126 34 138" />
-      {/* secondary stem running along the top edge */}
-      <Stem d="M2 8 C40 20 92 24 150 12" />
-      <Stem d="M44 20 C48 14 52 10 58 4" />
-      <Stem d="M74 22 C78 28 82 32 88 38" />
-      <Stem d="M104 20 C108 14 112 10 118 6" />
-      <Stem d="M128 16 C132 22 136 26 142 30" />
+    <svg viewBox="0 0 170 230" className={`botanical ${className}`} aria-hidden>
+      <g transform={flip ? "translate(170 0) scale(-1 1)" : undefined}>
+        {/* main stem falling down the side */}
+        <Stem d="M2 2 C30 40 52 82 70 152" />
+        <Stem d="M18 26 C34 24 46 18 58 10" />
+        <Stem d="M30 52 C48 50 66 46 84 34" />
+        <Stem d="M44 84 C62 86 82 82 100 70" />
+        <Stem d="M57 114 C70 120 86 122 98 118" />
+        <Stem d="M24 40 C22 56 16 70 8 84" />
+        <Stem d="M50 98 C44 112 38 126 34 138" />
+        {/* secondary stem running along the top edge */}
+        <Stem d="M2 8 C40 20 92 24 150 12" />
+        <Stem d="M44 20 C48 14 52 10 58 4" />
+        <Stem d="M74 22 C78 28 82 32 88 38" />
+        <Stem d="M104 20 C108 14 112 10 118 6" />
+        <Stem d="M128 16 C132 22 136 26 142 30" />
 
-      <Leaf at={[12, 16]} angle={52} len={14} />
-      <Leaf at={[38, 72]} angle={160} len={12} />
-      <Leaf at={[64, 132]} angle={30} len={11} />
-      <Leaf at={[60, 21]} angle={-12} len={13} />
-      <Leaf at={[96, 22]} angle={14} len={11} />
+        <Leaf at={[12, 16]} angle={52} len={14} />
+        <Leaf at={[38, 72]} angle={160} len={12} />
+        <Leaf at={[64, 132]} angle={30} len={11} />
+        <Leaf at={[60, 21]} angle={-12} len={13} />
+        <Leaf at={[96, 22]} angle={14} len={11} />
 
-      <Cluster at={[58, 10]} seed={1} />
-      <Cluster at={[84, 34]} seed={2} size={1.1} />
-      <Cluster at={[100, 70]} seed={3} />
-      <Cluster at={[98, 118]} seed={4} size={0.9} />
-      <Cluster at={[8, 84]} seed={5} size={0.9} />
-      <Cluster at={[34, 138]} seed={6} />
-      <Cluster at={[70, 152]} seed={7} size={1.15} />
-      <Cluster at={[58, 4]} seed={8} size={0.8} />
-      <Cluster at={[88, 38]} seed={9} size={0.8} />
-      <Cluster at={[118, 6]} seed={10} size={0.9} />
-      <Cluster at={[142, 30]} seed={11} size={0.85} />
-      <Cluster at={[150, 12]} seed={12} />
+        <Cluster at={[58, 10]} seed={1} />
+        <Cluster at={[84, 34]} seed={2} size={1.1} />
+        <Cluster at={[100, 70]} seed={3} />
+        <Cluster at={[98, 118]} seed={4} size={0.9} />
+        <Cluster at={[8, 84]} seed={5} size={0.9} />
+        <Cluster at={[34, 138]} seed={6} />
+        <Cluster at={[70, 152]} seed={7} size={1.15} />
+        <Cluster at={[58, 4]} seed={8} size={0.8} />
+        <Cluster at={[88, 38]} seed={9} size={0.8} />
+        <Cluster at={[118, 6]} seed={10} size={0.9} />
+        <Cluster at={[142, 30]} seed={11} size={0.85} />
+        <Cluster at={[150, 12]} seed={12} />
 
-      <Flower at={[30, 30]} r={4.6} turn={12} />
-      <Flower at={[74, 98]} r={3.8} turn={40} />
-      <Flower at={[124, 22]} r={3.6} turn={-20} />
+        <Flower at={[30, 30]} r={4.6} turn={12} />
+        <Flower at={[74, 98]} r={3.8} turn={40} />
+        <Flower at={[124, 22]} r={3.6} turn={-20} />
+      </g>
     </svg>
   );
 }
